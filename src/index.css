@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@font-face { font-family: "Inter:Regular"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Medium"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Semi Bold"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Bold"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Math:Regular"; src: url("https://static.figma.com/font/NotoSansMath-Regular_1") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols2:Regular"; src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols:Medium"; src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans:Medium"; src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols:SemiBold"; src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans:SemiBold"; src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols:Regular"; src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans:Regular"; src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+@theme {
+  --color-ink: #232323;
+  --color-muted: #626262;
+  --color-line: #dcdcdc;
+  --color-accent: #c92d2d;
+  --font-sans: "Inter:Regular", system-ui, sans-serif;
+  --animate-workspace-dissolve: kf_103_53_opacity_0 0.3s linear both;
+}
+
+@keyframes kf_103_53_opacity_0 {
+  0% { animation-timing-function: ease-out; opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@page { margin: 12mm; }
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { --gutter: clamp(16px, 2.95vw, 40px); background: #f8f8f8; color: #232323; }
+  .font-bold { font-family: "Inter:Bold", system-ui, sans-serif; }
+  .font-semibold, strong { font-family: "Inter:Semi Bold", system-ui, sans-serif; font-weight: 600; }
+  .font-medium { font-family: "Inter:Medium", system-ui, sans-serif; }
+  button:enabled { cursor: pointer; }
+  button:disabled { cursor: not-allowed; color: #626262; background: #f2f2f2; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
